@@ -1,0 +1,28 @@
+body {
+    background-color: #0f172a; /* डार्क नाइट थीम बैकग्राउंड */
+    color: white; /* सारा टेक्स्ट सफेद रंग में */
+    font-family: 'Arial', sans-serif; /* सुंदर लिखावट */
+    text-align: center; /* सब कुछ स्क्रीन के बीच में */
+    padding: 50px;
+}
+
+/* तुम्हारी फोटो को गोल और बॉर्डर देने के लिए */
+img {
+    border-radius: 50%; /* इससे फोटो एकदम गोल चक्र जैसी हो जाएगी */
+    border: 4px solid #38bdf8; /* फोटो के चारों तरफ नीला बॉर्डर */
+    box-shadow: 0 0 20px #38bdf8; /* फोटो के पीछे चमक (Glow Effect) */
+    margin-bottom: 20px;
+}
+
+/* मुख्य हेडिंग का स्टाइल */
+h1 {
+    color: #38bdf8; /* हेडिंग का रंग आसमानी नीला */
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* पैराग्राफ का स्टाइल */
+p {
+    color: #cbd5e1; /* हल्का सफेद/ग्रे रंग */
+    font-size: 18px;
+}

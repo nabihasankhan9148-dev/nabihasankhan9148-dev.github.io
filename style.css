@@ -1,49 +1,57 @@
+/* 1. पूरे पेज की पुरानी सेटिंग (इसे रखना है) */
 body {
-    background-color: #0f172a; /* डार्क नाइट थीम बैकग्राउंड */
-    color: white; /* सारा टेक्स्ट सफेद रंग में */
-    font-family: 'Arial', sans-serif; /* सुंदर लिखावट */
-    text-align: center; /* सब कुछ स्क्रीन के बीच में */
+    background-color: #0f172a;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
     padding: 50px;
 }
 
-/* तुम्हारी फोटो को गोल और बॉर्डर देने के लिए */
+/* 2. तुम्हारी गोल फोटो का कोड (इसे रखना है) */
 img {
-    border-radius: 50%; /* इससे फोटो एकदम गोल चक्र जैसी हो जाएगी */
-    border: 4px solid #38bdf8; /* फोटो के चारों तरफ नीला बॉर्डर */
-    box-shadow: 0 0 20px #38bdf8; /* फोटो के पीछे चमक (Glow Effect) */
+    border-radius: 50%;
+    border: 4px solid #38bdf8;
+    box-shadow: 0 0 20px #38bdf8;
     margin-bottom: 20px;
 }
 
-/* मुख्य हेडिंग का स्टाइल */
+/* 3. हेडिंग और पैराग्राफ का कोड (इसे रखना है) */
 h1 {
-    color: #38bdf8; /* हेडिंग का रंग आसमानी नीला */
+    color: #38bdf8;
     font-size: 36px;
     margin-bottom: 10px;
 }
-
-/* पैराग्राफ का स्टाइल */
 p {
-    color: #cbd5e1; /* हल्का सफेद/ग्रे रंग */
+    color: #cbd5e1;
     font-size: 18px;
-}/* प्रोजेक्ट सेक्शन का स्टाइल */
+}
+
+/* 4. प्रोजेक्ट सेक्शन का कोड (इसे रखना है) */
 .project-section {
     margin-top: 40px;
     border-top: 2px dashed #38bdf8;
     padding-top: 20px;
 }
 
-/* प्रोडक्ट का सुंदर डिब्बा (Box) */
+/* 5. 🔥 यहाँ है तुम्हारा नया एडवांस डिब्बा (Hover Effect के साथ) */
 .product-box {
     background-color: #1e293b;
     border: 2px solid #38bdf8;
     border-radius: 12px;
-    width: 250px;
-    margin: 20px auto;
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+    width: 280px;
+    margin: 30px auto; 
+    padding: 25px;      
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4); 
+    transition: transform 0.3s ease; 
 }
 
-/* बटन का स्टाइल */
+/* 6. माउस ले जाने पर ऊपर उठने वाला इफ़ेक्ट */
+.product-box:hover {
+    transform: translateY(-10px); 
+    border-color: #ef4444; 
+}
+
+/* 7. बटन का स्टाइल (इसे रखना है) */
 .product-box button {
     background-color: #ef4444;
     color: white;
@@ -53,7 +61,6 @@ p {
     cursor: pointer;
     font-weight: bold;
 }
-
 .product-box button:hover {
-    background-color: #dc2626; /* माउस ले जाने पर बटन का रंग गहरा होगा */
+    background-color: #dc2626;
 }

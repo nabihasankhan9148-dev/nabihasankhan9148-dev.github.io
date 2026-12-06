@@ -38,7 +38,7 @@ p {
     padding-top: 20px;
 }
 
-/* 5. तीनों डिब्बों को एक लाइन में रखने के लिए (Flexbox) */
+/* 5. तीनों डिब्बों को एक line में रखने के लिए (Flexbox) */
 .shop-container {
     display: flex;
     flex-wrap: wrap;
@@ -106,7 +106,7 @@ p {
     margin-top: 50px;
     border-top: 2px dashed #ef4444; 
     padding-top: 30px;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
 }
 
 /* फॉर्म का लाल डिब्बा */
@@ -160,7 +160,50 @@ p {
     transform: scale(1.03);
 }
 
-/* 9. 📄 पेज के सबसे नीचे की काली पट्टी (Footer) का स्टाइल */
+/* 9. 📱 सोशल मीडिया सेक्शन का नया स्टाइल */
+.social-section {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+/* दोनों बटन का कॉमन स्टाइल */
+.social-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    margin: 10px;
+    border-radius: 30px; /* कैप्सूल जैसा गोल बटन */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* इंस्टाग्राम का गुलाबी/लाल लुक */
+.instagram {
+    background-color: #e1306c;
+    color: white;
+    box-shadow: 0 4px 15px rgba(225, 48, 108, 0.4);
+}
+.instagram:hover {
+    background-color: #c13584;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #e1306c;
+}
+
+/* गिटहब का ब्लैक/ग्रे लुक */
+.github {
+    background-color: #333;
+    color: white;
+    border: 1px solid #38bdf8;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+}
+.github:hover {
+    background-color: #444;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+/* 10. 📄 पेज के सबसे नीचे की काली पट्टी (Footer) का स्टाइल */
 footer {
     margin-top: 60px;
     background-color: #1e293b;

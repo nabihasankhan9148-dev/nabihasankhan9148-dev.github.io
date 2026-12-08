@@ -1,16 +1,24 @@
-let cartCount = 0;
-let totalBill = 0;
+// शुरुआत में काउंटर्स और लैपटॉप का स्टॉक
+let itemsTotal = 0; // बिना टैक्स के दाम
+let gstTax = 0;     // टैक्स का रुपया
+let totalBill = 0;   // फाइनल पक्का बिल
 let laptopStock = 5;
 
-// 1. जब कोई 'Buy Now' बटन पर क्लिक करेगा
+// 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
 function orderNow(price) {
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
         return;
     }
 
-    cartCount = cartCount + 1;
-    totalBill = totalBill + price;
+    // 1. पुराने दाम में नए सामान का असली दाम जोड़ो
+    itemsTotal = itemsTotal + price;
+    
+    // 🔥 2. जादुई फार्मूला: कुल दाम का 18% GST टैक्स निकालो
+    gstTax = (itemsTotal * 18) / 100;
+    
+    // 3. असली दाम और टैक्स को जोड़कर फाइनल बिल बनाओ
+    totalBill = itemsTotal + gstTax;
     
     if (price === 50000) {
         laptopStock = laptopStock - 1;
@@ -23,29 +31,35 @@ function orderNow(price) {
         }
     }
 
-    document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items";
-    document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
+    // स्क्रीन पर तीनों बिल काउंटर्स को लाइव बदलो
+    document.getElementById("sub-total").innerText = "Items Price: ₹" + itemsTotal;
+    document.getElementById("gst-tax").innerText = "GST (18%): ₹" + gstTax;
+    document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
     
+    // फ्री शिपिंग का नियम (फाइनल बिल पर)
     if (totalBill >= 50000) {
         document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
     } else {
         document.getElementById("shipping-msg").innerText = ""; 
     }
     
-    alert("Item added! Current Bill: ₹" + totalBill);
+    alert("Item added! Subtotal: ₹" + itemsTotal + " + GST: ₹" + gstTax);
 }
 
-// 2. कांटेक्ट फॉर्म और कूपन चेक करने का असली दिमाग
+// 2. कांटेक्ट फॉर्म और कूपन चेक करने का दिमाग
 function submitForm() {
     let name = document.getElementById("userName").value;
     let coupon = document.getElementById("couponCode").value;
     
-    // अगर यूजर ने सीक्रेट कूपन कोड 'KHATEEB10' डाला है
     if (coupon === "KHATEEB10") {
         if (totalBill > 1000) {
-            totalBill = totalBill - 1000; // बिल में से ₹1,000 कम करो
-            document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
-            launchConfetti();
+            // कूपन लगाने पर फाइनल बिल में से ₹1,000 कम करो
+            totalBill = totalBill - 1000; 
+            document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
+            
+            // पटाखा एनीमेशन चालू करो (अगर फंक्शन नीचे बना है)
+            if (typeof launchConfetti === "function") launchConfetti();
+            
             alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
         } else {
             alert("Please add some items to your cart first! 🛍️");
@@ -60,21 +74,23 @@ function submitForm() {
     }
 }
 
-// 3. कार्ट खाली करने का कोड
+// 3. कार्ट खाली करने (Reset) का कोड
 function resetCart() {
-    cartCount = 0;
+    itemsTotal = 0;
+    gstTax = 0;
     totalBill = 0;
     laptopStock = 5;
     
-    document.getElementById("cart-counter").innerText = "Shopping Cart: 0 items";
-    document.getElementById("total-bill").innerText = "Total Price: ₹0";
+    document.getElementById("sub-total").innerText = "Items Price: ₹0";
+    document.getElementById("gst-tax").innerText = "GST (18%): ₹0";
+    document.getElementById("total-bill").innerText = "Total Payable: ₹0";
     document.getElementById("shipping-msg").innerText = "";
     
     let btn = document.getElementById("laptop-btn");
     btn.innerText = "Buy Now";
     btn.style.backgroundColor = "#ef4444";
     
-    alert("Your cart has been cleared! Stock reset to 5. 🛍️");
+    alert("Your cart has been cleared! All calculations reset. 🛍️");
 }
 
 // 4. डार्क/लाइट मोड बदलने का कोड
@@ -99,33 +115,3 @@ function showGreeting() {
     document.getElementById("greeting-msg").innerText = greeting;
 }
 window.onload = showGreeting;
-// 6. 🔥 पूरे स्क्रीन पर जादुई पटाखे (Confetti) उड़ाने का असली हैकर कोड
-function launchConfetti() {
-    let container = document.getElementById("confetti-container");
-    let colors = ["#38bdf8", "#ef4444", "#22c55e", "#eab308", "#e1306c"]; // चमकीले कलर्स
-
-    for (let i = 0; i < 50; i++) {
-        let piece = document.createElement("div");
-        piece.style.position = "absolute";
-        piece.style.width = Math.random() * 10 + 5 + "px";
-        piece.style.height = Math.random() * 10 + 5 + "px";
-        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.top = "-10px";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.opacity = Math.random();
-        piece.style.transform = "rotate(" + Math.random() * 360 + "deg)";
-        
-        // हवा में नीचे गिरने का एनीमेशन
-        piece.style.transition = "all " + (Math.random() * 2 + 1) + "s linear";
-        container.appendChild(piece);
-
-        // 10 मिलीसेकंड बाद इन्हें नीचे गिराओ
-        setTimeout(function() {
-            piece.style.top = "100vh";
-            piece.style.left = (parseFloat(piece.style.left) + (Math.random() * 20 - 10)) + "vw";
-        }, 10);
-
-        // काम खत्म होने के बाद कचरा साफ करो
-        setTimeout(function() { piece.remove(); }, 3000);
-    }
-}

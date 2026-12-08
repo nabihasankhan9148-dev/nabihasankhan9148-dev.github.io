@@ -1,38 +1,31 @@
-// शुरुआत में काउंटर्स और लैपटॉप का स्टॉक (सिर्फ 5 पीस बचे हैं)
 let cartCount = 0;
 let totalBill = 0;
 let laptopStock = 5;
 
-// 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
+// 1. जब कोई 'Buy Now' बटन पर क्लिक करेगा
 function orderNow(price) {
-    // 🔥 अगर लैपटॉप खरीदा जा रहा है और स्टॉक खत्म हो गया है
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
-        return; // यहीं से कोड रोक दो, आगे बिल नहीं बढ़ेगा
+        return;
     }
 
-    // अगर स्टॉक है, तो सामान और रुपये जोड़ो
     cartCount = cartCount + 1;
     totalBill = totalBill + price;
     
-    // अगर लैपटॉप खरीदा है, तो स्टॉक में से 1 कम करो
     if (price === 50000) {
         laptopStock = laptopStock - 1;
-        // बटन पर बचा हुआ स्टॉक दिखाओ
         let btn = document.getElementById("laptop-btn");
         if (laptopStock > 0) {
             btn.innerText = "Buy Now (Only " + laptopStock + " left!)";
         } else {
             btn.innerText = "OUT OF STOCK ❌";
-            btn.style.backgroundColor = "#64748b"; // बटन का रंग बदलकर ग्रे कर दो
+            btn.style.backgroundColor = "#64748b";
         }
     }
 
-    // स्क्रीन पर काउंटर्स बदलो
     document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items";
     document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
     
-    // फ्री शिपिंग का नियम
     if (totalBill >= 50000) {
         document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
     } else {
@@ -42,11 +35,35 @@ function orderNow(price) {
     alert("Item added! Current Bill: ₹" + totalBill);
 }
 
-// 2. कार्ट खाली करने का कोड
+// 2. कांटेक्ट फॉर्म और कूपन चेक करने का असली दिमाग
+function submitForm() {
+    let name = document.getElementById("userName").value;
+    let coupon = document.getElementById("couponCode").value;
+    
+    // अगर यूजर ने सीक्रेट कूपन कोड 'KHATEEB10' डाला है
+    if (coupon === "KHATEEB10") {
+        if (totalBill > 1000) {
+            totalBill = totalBill - 1000; // बिल में से ₹1,000 कम करो
+            document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
+            alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
+        } else {
+            alert("Please add some items to your cart first! 🛍️");
+        }
+        return;
+    }
+    
+    if (name === "") {
+        alert("Please enter your name first!");
+    } else {
+        alert("Thank you " + name + "! Your message has reached Khateeb Bhai.");
+    }
+}
+
+// 3. कार्ट खाली करने का कोड
 function resetCart() {
     cartCount = 0;
     totalBill = 0;
-    laptopStock = 5; // स्टॉक वापस 5 कर दो
+    laptopStock = 5;
     
     document.getElementById("cart-counter").innerText = "Shopping Cart: 0 items";
     document.getElementById("total-bill").innerText = "Total Price: ₹0";
@@ -54,19 +71,9 @@ function resetCart() {
     
     let btn = document.getElementById("laptop-btn");
     btn.innerText = "Buy Now";
-    btn.style.backgroundColor = "#ef4444"; // बटन का रंग वापस लाल कर दो
+    btn.style.backgroundColor = "#ef4444";
     
     alert("Your cart has been cleared! Stock reset to 5. 🛍️");
-}
-
-// 3. सेंड मैसेज बटन का कोड
-function submitForm() {
-    let name = document.getElementById("userName").value;
-    if (name === "") {
-        alert("Please enter your name first!");
-    } else {
-        alert("Thank you " + name + "! Your message has reached Khateeb Bhai.");
-    }
 }
 
 // 4. डार्क/लाइट मोड बदलने का कोड
@@ -80,7 +87,7 @@ function toggleMode() {
     }
 }
 
-// 5. ऑटोमैटिक समय के हिसाब से मैसेज
+// 5. ऑटोमैटिक समय स्वागत संदेश
 function showGreeting() {
     let hour = new Date().getHours();
     let greeting = "";

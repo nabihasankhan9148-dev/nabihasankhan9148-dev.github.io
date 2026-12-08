@@ -4,55 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to Khateeb Bhai</title>
-    <!-- कलर्स और डिज़ाइन को जोड़ने वाली लाइन -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- 🌓 डार्क/लाइट मोड का जादुई बटन -->
+    <!-- 🌓 डार्क/लाइट मोड का बटन -->
     <button onclick="toggleMode()" id="modeBtn" style="margin-top: 20px; padding: 10px 20px; font-weight: bold; border-radius: 20px; cursor: pointer;">
         Light Mode ☀️
     </button>
 
-    <!-- 🛒 शॉपिंग CART का काउंटर -->
+    <!-- 🛒 शॉपिंग कार्ट काउंटर -->
     <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
         Shopping Cart: 0 items
     </div>
 
-    <!-- 💸 कुल बिल दिखाने का काउंटर -->
+    <!-- 💸 कुल बिल काउंटर -->
     <div id="total-bill" style="margin-top: 10px; font-size: 22px; font-weight: bold; color: #ef4444; font-family: 'Courier New', Courier, monospace;">
         Total Price: ₹0
     </div>
 
-    <!-- 🚚 फ्री शिपिंग का मैसेज दिखाने की जगह -->
+    <!-- 🚚 फ्री शिपिंग मैसेज -->
     <div id="shipping-msg" style="margin-top: 10px; font-size: 18px; font-weight: bold; color: #22c55e; font-family: 'Arial', sans-serif; height: 25px; margin-bottom: 20px;"></div>
-    <!-- 🔄 कार्ट खाली करने का जादुई बटन -->
-    <button onclick="resetCart()" style="margin-top: 10px; padding: 8px 15px; font-weight: bold; background-color: #64748b; color: white; border: none; border-radius: 20px; cursor: pointer; margin-bottom: 25px;">
-        Clear Cart 🔄
-    </button>
-    <!-- ⏰ ऑटोमैटिक समय का स्वागत संदेश -->
-    <h2 id="greeting-msg" style="color: #38bdf8; font-family: 'Courier New', Courier, monospace; margin-top: 15px; font-size: 24px;"></h2>
 
-    <!-- तुम्हारी गोल लोगो वाली फ़ोटो -->
+    <!-- तुम्हारी गोल फ़ोटो -->
     <img src="pic.jpeg" alt="Khateeb Ki Photo" width="200">
 
-    <!-- मुख्य हैकर हेडिंग -->
+    <h2 id="greeting-msg" style="color: #38bdf8; font-family: 'Courier New', Courier, monospace; margin-top: 15px; font-size: 24px;"></h2>
+
     <h1>Welcome to Khateeb's World</h1>
     <p>Main 2028 mein ek top-level Web Developer banunga!</p>
 
-    <!-- 🛍️ प्रोजेक्ट शॉप का सेक्शन -->
+    <!-- 🛍️ प्रोजेक्ट शॉप -->
     <div class="project-section">
         <h2>My First Project Shop</h2>
         <p>I will sell my coding items here!</p>
         
         <div class="shop-container">
-
             <!-- Product 1: Laptop -->
             <div class="product-box">
                 <img src="laptop.jpeg" alt="Laptop" class="product-img">
                 <h3>Coding Laptop</h3>
                 <p>Price: ₹50,000</p>
-               <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
+                <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
             </div>
 
             <!-- Product 2: Mouse -->
@@ -70,33 +63,37 @@
                 <p>Price: ₹4,000</p>
                 <button onclick="orderNow(4000)">Buy Now</button>
             </div>
-
-        </div> <!-- shop-container end -->
-    </div> <!-- project-section end -->
-
-    <!-- 📞 संपर्क करने का सेक्शन -->
-    <div class="contact-section">
-        <h2>Contact Me</h2>
-        <p>If you want to build a website, write your name below!</p>
-        
-        <div class="contact-form">
-            <input type="text" id="userName" placeholder="Enter Your Name">
-            <button onclick="submitForm()">Send Message</button>
         </div>
     </div>
 
-    <!-- 📱 सोशल मीडिया लिंक्स का सेक्शन -->
+    <!-- 🔄 कार्ट खाली करने का बटन -->
+    <button onclick="resetCart()" style="margin-top: 30px; padding: 8px 15px; font-weight: bold; background-color: #64748b; color: white; border: none; border-radius: 20px; cursor: pointer;">
+        Clear Cart 🔄
+    </button>
+
+    <!-- 📞 कांटेक्ट फॉर्म और कूपन बॉक्स -->
+    <div class="contact-section">
+        <h2>Contact Me / Apply Coupon</h2>
+        <p>Write your name or enter coupon KHATEEB10 for discount!</p>
+        
+        <div class="contact-form">
+            <input type="text" id="userName" placeholder="Enter Your Name">
+            <!-- नया कूपन बॉक्स -->
+            <input type="text" id="couponCode" placeholder="Enter Coupon (e.g. KHATEEB10)">
+            <button onclick="submitForm()">Apply / Send Message</button>
+        </div>
+    </div>
+
+    <!-- 📱 सोशल मीडिया लिंक्स -->
     <div class="social-section">
         <a href="https://instagram.com" target="_blank" class="social-btn instagram">Instagram</a>
         <a href="https://github.com" target="_blank" class="social-btn github">GitHub</a>
     </div>
 
-    <!-- 📄 पेज के सबसे नीचे की पट्टी (Footer) -->
     <footer>
         <p>&copy; 2026 Khateeb Bhai | Aspiring Top-Level Web Developer 2028</p>
     </footer>
 
-    <!-- जावास्क्रिप्ट फाइल की लिंक -->
     <script src="script.js"></script>
 </body>
 </html>

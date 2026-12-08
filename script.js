@@ -16,28 +16,14 @@ function orderNow(price) {
     // स्क्रीन पर कुल बिल का रुपया बदलो
     document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
     
-    // सुंदर सा अलर्ट मैसेज
-    let cartCount = 0;
-let totalBill = 0;
-
-function orderNow(price) {
-    cartCount = cartCount + 1;
-    totalBill = totalBill + price;
-    
-    document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items";
-    document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
-    
-    // 🔥 इस नई जगह पर यह 'if-else' का दिमाग लगा दो
+    // 🔥 असली हैकर नियम (अगर बिल 50,000 या उससे ज़्यादा है)
     if (totalBill >= 50000) {
         document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
     } else {
         document.getElementById("shipping-msg").innerText = ""; 
     }
     
-    // यह अलर्ट वाली लाइन सबसे नीचे रहेगी
-    alert("Item added! Current Bill: ₹" + totalBill);
-}
-
+    // सुंदर सा अलर्ट मैसेज
     alert("Item added! Current Bill: ₹" + totalBill);
 }
 
@@ -51,7 +37,7 @@ function submitForm() {
     }
 }
 
-// 3. डार्क/लाइट मोड बदलने का कोड
+// 3. डार्क/ライト मोड बदलने का कोड
 function toggleMode() {
     document.body.classList.toggle("light-theme");
     let btn = document.getElementById("modeBtn");

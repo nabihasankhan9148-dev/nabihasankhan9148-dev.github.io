@@ -17,6 +17,27 @@ function orderNow(price) {
     document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
     
     // सुंदर सा अलर्ट मैसेज
+    let cartCount = 0;
+let totalBill = 0;
+
+function orderNow(price) {
+    cartCount = cartCount + 1;
+    totalBill = totalBill + price;
+    
+    document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items";
+    document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
+    
+    // 🔥 इस नई जगह पर यह 'if-else' का दिमाग लगा दो
+    if (totalBill >= 50000) {
+        document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
+    } else {
+        document.getElementById("shipping-msg").innerText = ""; 
+    }
+    
+    // यह अलर्ट वाली लाइन सबसे नीचे रहेगी
+    alert("Item added! Current Bill: ₹" + totalBill);
+}
+
     alert("Item added! Current Bill: ₹" + totalBill);
 }
 

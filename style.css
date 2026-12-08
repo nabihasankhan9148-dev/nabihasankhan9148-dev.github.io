@@ -214,3 +214,16 @@ footer p {
     font-size: 14px !important;
     margin: 0;
 }
+/* जब लाइट मोड चालू होगा तब पूरे पेज का कलर ऐसा बदलेगा */
+.light-theme {
+    background-image: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+    color: #0f172a !important;
+}
+
+/* लाइट मोड में प्रोडक्ट्स के डिब्बों का कलर */
+.light-theme .product-box, .light-theme .contact-form, .light-theme footer {
+    background-color: white !important;
+    border-color: #0f172a !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}

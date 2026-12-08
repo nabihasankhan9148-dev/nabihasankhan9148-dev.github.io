@@ -47,3 +47,17 @@ function toggleMode() {
         btn.innerText = "Light Mode ☀️";
     }
 }
+// 4. 🔥 कार्ट और बिल को पूरी तरह रिसेट (0) करने का कोड
+function resetCart() {
+    // सारे काउंटर्स वापस 0 कर दो
+    cartCount = 0;
+    totalBill = 0;
+    
+    // स्क्रीन पर लिखी हुई चीजों को बदल दो
+    document.getElementById("cart-counter").innerText = "Shopping Cart: 0 items";
+    document.getElementById("total-bill").innerText = "Total Price: ₹0";
+    document.getElementById("shipping-msg").innerText = ""; // फ्री शिपिंग हटा दो
+    
+    // ग्राहक को अलर्ट मैसेज दिखाओ
+    alert("Your cart has been cleared! Start shopping again. 🛍️");
+}

@@ -9,22 +9,29 @@
 </head>
 <body>
 
+    <!-- 🌓 डार्क/लाइट मोड का जादुई बटन -->
+    <button onclick="toggleMode()" id="modeBtn" style="margin-top: 20px; padding: 10px 20px; font-weight: bold; border-radius: 20px; cursor: pointer;">
+        Light Mode ☀️
+    </button>
+
+    <!-- 🛒 शॉपिंग कार्ट का काउंटर -->
+    <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
+        Shopping Cart: 0 items
+    </div>
+
+    <!-- 💸 कुल बिल दिखाने का काउंटर -->
+    <div id="total-bill" style="margin-top: 10px; font-size: 22px; font-weight: bold; color: #ef4444; font-family: 'Courier New', Courier, monospace; margin-bottom: 25px;">
+        Total Price: ₹0
+    </div>
+
     <!-- तुम्हारी गोल लोगो वाली फ़ोटो -->
     <img src="pic.jpeg" alt="Khateeb Ki Photo" width="200">
 
     <!-- मुख्य हैकर हेडिंग -->
-         <!-- 🌓 डार्क/लाइट मोड का जादुई बटन -->
-    <button onclick="toggleMode()" id="modeBtn" style="margin-top: 20px; padding: 10px 20px; font-weight: bold; border-radius: 20px; cursor: pointer;">
-        Light Mode ☀️
-            <!-- 🛒 शॉपिंग कार्ट का काउंटर -->
-    <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
-        Shopping Cart: 0 items
-    </div>
-    </button>
     <h1>Welcome to Khateeb's World</h1>
     <p>Main 2028 mein ek top-level Web Developer banunga!</p>
 
-    <!-- 🛍️ प्रोजेक्ट शॉप का सेक्शन -->
+    <!-- 🛍️ प्रोजेक्ट SHOP का सेक्शन -->
     <div class="project-section">
         <h2>My First Project Shop</h2>
         <p>I will sell my coding items here!</p>
@@ -36,7 +43,7 @@
                 <img src="laptop.jpeg" alt="Laptop" class="product-img">
                 <h3>Coding Laptop</h3>
                 <p>Price: ₹50,000</p>
-                <button onclick="orderNow()">Buy Now</button>
+                <button onclick="orderNow(50000)">Buy Now</button>
             </div>
 
             <!-- Product 2: Mouse -->
@@ -44,7 +51,7 @@
                 <img src="mouse.jpeg" alt="Mouse" class="product-img">
                 <h3>Gaming Mouse</h3>
                 <p>Price: ₹2,000</p>
-                <button onclick="orderNow()">Buy Now</button>
+                <button onclick="orderNow(2000)">Buy Now</button>
             </div>
 
             <!-- Product 3: Keyboard -->
@@ -52,7 +59,7 @@
                 <img src="keyboard.jpeg" alt="Keyboard" class="product-img">
                 <h3>RGB Keyboard</h3>
                 <p>Price: ₹4,000</p>
-                <button onclick="orderNow()">Buy Now</button>
+                <button onclick="orderNow(4000)">Buy Now</button>
             </div>
 
         </div> <!-- shop-container end -->

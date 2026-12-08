@@ -1,16 +1,23 @@
-// कार्ट में सामान गिनने के लिए एक वेरिएबल (शुरुआत में 0 सामान)
+// शुरुआत में 0 सामान और 0 कुल बिल
 let cartCount = 0;
+let totalBill = 0;
 
 // 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
-function orderNow() {
-    // कार्ट में एक सामान जोड़ो
+function orderNow(price) {
+    // सामान की गिनती 1 बढ़ाओ
     cartCount = cartCount + 1;
     
-    // स्क्रीन पर लिखे हुए काउंटर को बदल दो
+    // पुराने बिल में नए सामान का दाम जोड़ो
+    totalBill = totalBill + price;
+    
+    // स्क्रीन पर सामान की गिनती बदलो
     document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items";
     
-    // सुंदर सा मैसेज दिखाओ
-    alert("Item added to your cart successfully!");
+    // स्क्रीन पर कुल बिल का रुपया बदलो
+    document.getElementById("total-bill").innerText = "Total Price: ₹" + totalBill;
+    
+    // सुंदर सा अलर्ट मैसेज
+    alert("Item added! Current Bill: ₹" + totalBill);
 }
 
 // 2. सेंड मैसेज बटन का कोड

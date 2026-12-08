@@ -227,3 +227,28 @@ footer p {
     color: #0f172a !important;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
 }
+/* 📱 यह कोड सिर्फ मोबाइल की स्क्रीन (स्मार्टफोन) पर काम करेगा */
+@media (max-width: 768px) {
+    body {
+        padding: 20px !important; /* मोबाइल पर किनारों से कम जगह छूटेगी */
+    }
+
+    h1 {
+        font-size: 28px !important; /* मोबाइल पर हेडिंग थोड़ी छोटी हो जाएगी */
+    }
+
+    /* तीनों डिब्बे आजू-बाजू के बजाय एक के नीचे एक आ जाएंगे */
+    .shop-container {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .product-box {
+        width: 90% !important; /* डिब्बा मोबाइल स्क्रीन के हिसाब से चौड़ा हो जाएगा */
+        max-width: 300px;
+    }
+
+    .contact-form {
+        width: 90% !important; /* फॉर्म भी मोबाइल पर एकदम फिट दिखेगा */
+    }
+}

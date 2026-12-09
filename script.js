@@ -4,6 +4,49 @@ let gstTax = 0;
 let totalBill = 0;   
 let laptopStock = 5; 
 
+// 💾 1. ब्राउज़र की तिजोरी में डेटा सेव करने का फंक्शन
+function saveData() {
+    localStorage.setItem('totalItems', totalItems);
+    localStorage.setItem('itemsTotal', itemsTotal);
+    localStorage.setItem('gstTax', gstTax);
+    localStorage.setItem('totalBill', totalBill);
+    localStorage.setItem('laptopStock', laptopStock);
+}
+
+// 🔄 2. पेज लोड होते ही तिजोरी से डेटा निकालने का फंक्शन
+function loadData() {
+    showGreeting(); // तेरा पुराना ग्रीटिंग फंक्शन
+
+    // अगर तिजोरी में पहले से डेटा मौजूद है, तो उसे वेरिएबल्स में डालो
+    if (localStorage.getItem('totalItems') !== null) {
+        totalItems = parseInt(localStorage.getItem('totalItems'));
+        itemsTotal = parseFloat(localStorage.getItem('itemsTotal'));
+        gstTax = parseFloat(localStorage.getItem('gstTax'));
+        totalBill = parseFloat(localStorage.getItem('totalBill'));
+        laptopStock = parseInt(localStorage.getItem('laptopStock'));
+
+        // स्क्रीन पर सब कुछ अपडेट करो
+        document.getElementById("cart-count").innerText = totalItems;
+        document.getElementById("sub-total").innerText = "Items Price: ₹" + itemsTotal;
+        document.getElementById("gst-tax").innerText = "GST (18%): ₹" + gstTax;
+        document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
+
+        // लैपटॉप बटन का स्टॉक वापस सेट करो
+        let btn = document.getElementById("laptop-btn");
+        if (laptopStock > 0 && laptopStock < 5) {
+            btn.innerText = "Buy Now (Only " + laptopStock + " left!)";
+        } else if (laptopStock <= 0) {
+            btn.innerText = "OUT OF STOCK ❌";
+            btn.style.backgroundColor = "#64748b";
+        }
+
+        // फ्री शिपिंग का मैसेज वापस सेट करो
+        if (totalBill >= 50000) {
+            document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
+        }
+    }
+}
+
 function orderNow(price) {
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
@@ -37,6 +80,8 @@ function orderNow(price) {
     } else {
         document.getElementById("shipping-msg").innerText = ""; 
     }
+
+    saveData(); // <--- आइटम जोड़ते ही डेटा सेव कर लिया
 }
 
 function submitForm() {
@@ -49,6 +94,7 @@ function submitForm() {
             document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
             launchConfetti(); 
             alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
+            saveData(); // <--- कूपन डिस्काउंट के बाद भी डेटा सेव कर लिया
         } else {
             alert("Please add some items to your cart first! 🛍️");
         }
@@ -79,6 +125,8 @@ function resetCart() {
     btn.innerText = "Buy Now";
     btn.style.backgroundColor = ""; 
     
+    localStorage.clear(); // <--- 🗑️ कार्ट रीसेट होते ही तिजोरी भी साफ!
+    
     alert("Your cart has been cleared! All calculations reset. 🛍️");
 }
 
@@ -102,7 +150,8 @@ function showGreeting() {
     document.getElementById("greeting-msg").innerText = greeting;
 }
 
-window.onload = showGreeting;
+// 🔄 window.onload पर अब हम loadData को कॉल करेंगे जो ग्रीटिंग भी दिखाएगा और डेटा भी लाएगा
+window.onload = loadData;
 
 function launchConfetti() {
     const container = document.getElementById("confetti-container");

@@ -149,13 +149,3 @@ input[type="text"] {
     text-decoration: none;
     font-size: 12px;
 }
-/* किसी भी बटन को दबाते ही (Click करते ही) उसका रंग बदल जाएगा */
-.buy-btn:active, 
-.clear-cart-btn:active, 
-.submit-btn:active, 
-.light-mode-btn:active, 
-.social-btn:active {
-    background-color: #b31d1d !important; /* दबाने पर गहरा लाल रंग */
-    transform: scale(0.95); /* बटन थोड़ा सा दबेगा (3D इफेक्ट) */
-    transition: 0.1s ease;
-}

@@ -1,15 +1,11 @@
 // शुरुआत में काउंटर्स और लैपटॉप का स्टॉक
 let itemsTotal = 0; // बिना टैक्स के दाम
-let cartCount = 0;
 let gstTax = 0;     // टैक्स का रुपया
 let totalBill = 0;   // फाइनल पक्का बिल
 let laptopStock = 5;
 
 // 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
-function orderNow(price, productName)
-cartCount++;
-
-document.getElementById("cart-counter").innerText = "Shopping Cart: " + cartCount + " items"; {(price) {
+function orderNow(price) {
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
         return;

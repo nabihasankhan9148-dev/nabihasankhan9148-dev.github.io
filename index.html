@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <!-- 🎉 जादुई पटाखे (Confetti) उड़ने का छुपा हुआ डिब्बा -->
+    <!-- 🎉 जादुई पटाखे (Confetti) उड़ने का छुपा हुआ डिब्बा -->
     <div id="confetti-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden;"></div>
-
 
     <!-- 🌓 डार्क/लाइट मोड का बटन -->
     <button onclick="toggleMode()" id="modeBtn" style="margin-top: 20px; padding: 10px 20px; font-weight: bold; border-radius: 20px; cursor: pointer;">
@@ -19,12 +18,10 @@
     <!-- 🛒 शॉपिंग कार्ट काउंटर -->
     <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
        Shopping Cart: <span id="cart-count">0</span> items
-
     </div>
 
-    <!-- 💸 कुल बिल काउंटर -->
-       <!-- 💸 सामान की असली कीमत (बिना टैक्स के) -->
-    <divItems Price: ₹<span id="total-price">0</span>
+    <!-- 💸 कुल बिल काउंटर (सामान की असली कीमत) -->
+    <div id="sub-total" style="margin-top: 5px; font-size: 18px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
         Items Price: ₹0
     </div>
 
@@ -38,7 +35,6 @@
         Total Payable: ₹0
     </div>
 
-
     <!-- 🚚 फ्री शिपिंग मैसेज -->
     <div id="shipping-msg" style="margin-top: 10px; font-size: 18px; font-weight: bold; color: #22c55e; font-family: 'Arial', sans-serif; height: 25px; margin-bottom: 20px;"></div>
 
@@ -50,7 +46,7 @@
     <h1>Welcome to Khateeb's World</h1>
     <p>Main 2028 mein ek top-level Web Developer banunga!</p>
 
-    <!-- 🛍️ प्रोजेक्ट शॉप -->
+    <!-- 🛍️ प्रोजेक्ट SHOP -->
     <div class="project-section">
         <h2>My First Project Shop</h2>
         <p>I will sell my coding items here!</p>
@@ -61,7 +57,7 @@
                 <img src="laptop.jpeg" alt="Laptop" class="product-img">
                 <h3>Coding Laptop</h3>
                 <p>Price: ₹50,000</p>
-               <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
+                <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
             </div>
 
             <!-- Product 2: Mouse -->

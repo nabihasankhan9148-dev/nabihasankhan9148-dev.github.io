@@ -1,25 +1,32 @@
-// शुरुआत में काउंटर्स और लैपटॉप का स्टॉक
-let itemsTotal = 0; // बिना टैक्स के दाम
+// शुरुआत में काउंटर्स और लैपटॉप का स्टॉक सेट करें
+let totalItems = 0; // कार्ट में कुल सामान की संख्या
+let itemsTotal = 0; // बिना टैक्स के कुल दाम
 let gstTax = 0;     // टैक्स का रुपया
 let totalBill = 0;   // फाइनल पक्का बिल
-let laptopStock = 5;
+let laptopStock = 5; // लैपटॉप का स्टॉक
 
 // 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
 function orderNow(price) {
+    // अगर लैपटॉप आउट ऑफ स्टॉक है
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
         return;
     }
 
-    // 1. पुराने दाम में नए सामान का असली दाम जोड़ो
+    // 1. कार्ट में आइटम की संख्या 1 बढ़ाएं
+    totalItems = totalItems + 1;
+    document.getElementById("cart-count").innerText = totalItems;
+
+    // 2. पुराने दाम में नए सामान का असली दाम जोड़ो
     itemsTotal = itemsTotal + price;
     
-    // 🔥 2. जादुई फार्मूला: कुल दाम का 18% GST टैक्स निकालो
+    // 3. कुल दाम का 18% GST टैक्स निकालो
     gstTax = (itemsTotal * 18) / 100;
     
-    // 3. असली दाम और टैक्स को जोड़कर फाइनल बिल बनाओ
+    // 4. असली दाम + टैक्स को जोड़कर फाइनल बिल बनाओ
     totalBill = itemsTotal + gstTax;
     
+    // लैपटॉप स्टॉक मैनेजमेंट
     if (price === 50000) {
         laptopStock = laptopStock - 1;
         let btn = document.getElementById("laptop-btn");
@@ -31,35 +38,29 @@ function orderNow(price) {
         }
     }
 
-    // स्क्रीन पर तीनों बिल काउंटर्स को लाइव बदलो
+    // स्क्रीन पर सभी काउंटर्स को लाइव अपडेट करें
     document.getElementById("sub-total").innerText = "Items Price: ₹" + itemsTotal;
     document.getElementById("gst-tax").innerText = "GST (18%): ₹" + gstTax;
     document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
     
-    // फ्री शिपिंग का नियम (फाइनल बिल पर)
+    // फ्री शिपिंग का नियम
     if (totalBill >= 50000) {
         document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
     } else {
         document.getElementById("shipping-msg").innerText = ""; 
     }
-    
-    alert("Item added! Subtotal: ₹" + itemsTotal + " + GST: ₹" + gstTax);
 }
 
-// 2. कांटेक्ट फॉर्म और कूपन चेक करने का दिमाग
+// 2. कांटेक्ट फॉर्म और कूपन चेक करने का कोड
 function submitForm() {
     let name = document.getElementById("userName").value;
     let coupon = document.getElementById("couponCode").value;
     
     if (coupon === "KHATEEB10") {
         if (totalBill > 1000) {
-            // कूपन लगाने पर फाइनल बिल में से ₹1,000 कम करो
+            // कूपन लगाने पर फाइनल बिल में से ₹1,000 कम करें
             totalBill = totalBill - 1000; 
             document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
-            
-            // पटाखा एनीमेशन चालू करो (अगर फंक्शन नीचे बना है)
-            if (typeof launchConfetti === "function") launchConfetti();
-            
             alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
         } else {
             alert("Please add some items to your cart first! 🛍️");
@@ -76,11 +77,13 @@ function submitForm() {
 
 // 3. कार्ट खाली करने (Reset) का कोड
 function resetCart() {
+    totalItems = 0;
     itemsTotal = 0;
     gstTax = 0;
     totalBill = 0;
     laptopStock = 5;
     
+    document.getElementById("cart-count").innerText = "0";
     document.getElementById("sub-total").innerText = "Items Price: ₹0";
     document.getElementById("gst-tax").innerText = "GST (18%): ₹0";
     document.getElementById("total-bill").innerText = "Total Payable: ₹0";
@@ -88,7 +91,7 @@ function resetCart() {
     
     let btn = document.getElementById("laptop-btn");
     btn.innerText = "Buy Now";
-    btn.style.backgroundColor = "#ef4444";
+    btn.style.backgroundColor = ""; // डिफॉल्ट कलर पर आ जाएगा
     
     alert("Your cart has been cleared! All calculations reset. 🛍️");
 }
@@ -114,16 +117,5 @@ function showGreeting() {
     else greeting = "Good Night 🌙 Welcome to Khateeb's World";
     document.getElementById("greeting-msg").innerText = greeting;
 }
+
 window.onload = showGreeting;
-let totalItems = 0;
-let totalCost = 0;
-
-function orderNow(price) {
-    // 1 आइटम बढ़ाएं
-    totalItems = totalItems + 1;
-    document.getElementById("cart-count").innerText = totalItems;
-
-    // कीमत जोड़ें
-    totalCost = totalCost + price;
-    document.getElementById("total-price").innerText = totalCost;
-}

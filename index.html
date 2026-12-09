@@ -18,12 +18,13 @@
 
     <!-- 🛒 शॉपिंग कार्ट काउंटर -->
     <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
-        Shopping Cart: 0 items
+       Shopping Cart: <span id="cart-count">0</span> items
+
     </div>
 
     <!-- 💸 कुल बिल काउंटर -->
        <!-- 💸 सामान की असली कीमत (बिना टैक्स के) -->
-    <div id="sub-total" style="margin-top: 10px; font-size: 18px; font-weight: bold; color: #cbd5e1; font-family: 'Courier New', Courier, monospace;">
+    <divItems Price: ₹<span id="total-price">0</span>
         Items Price: ₹0
     </div>
 
@@ -60,7 +61,7 @@
                 <img src="laptop.jpeg" alt="Laptop" class="product-img">
                 <h3>Coding Laptop</h3>
                 <p>Price: ₹50,000</p>
-                <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
+               <button onclick="orderNow(50000)" id="laptop-btn">Buy Now</button>
             </div>
 
             <!-- Product 2: Mouse -->

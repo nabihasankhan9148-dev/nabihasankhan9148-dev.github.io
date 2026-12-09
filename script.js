@@ -115,3 +115,15 @@ function showGreeting() {
     document.getElementById("greeting-msg").innerText = greeting;
 }
 window.onload = showGreeting;
+let totalItems = 0;
+let totalCost = 0;
+
+function orderNow(price) {
+    // 1 आइटम बढ़ाएं
+    totalItems = totalItems + 1;
+    document.getElementById("cart-count").innerText = totalItems;
+
+    // कीमत जोड़ें
+    totalCost = totalCost + price;
+    document.getElementById("total-price").innerText = totalCost;
+}

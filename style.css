@@ -1,223 +1,131 @@
-/* 1. पूरे पेज की मुख्य सेटिंग (चमकदार मिक्स बैकग्राउंड) */
+/* 🌌 पूरी वेबसाइट का डिफ़ॉल्ट लुक (Dark Theme) */
 body {
-    background-image: linear-gradient(135deg, #0f172a, #1e1b4b);
-    color: white;
-    font-family: 'Arial', sans-serif;
+    background-color: #0f172a !important;
+    background-image: linear-gradient(135deg, #0f172a, #1e1b4b) !important;
+    color: #f8fafc !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     text-align: center;
-    padding: 50px;
-    min-height: 100vh;
+    padding: 40px;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* 2. तुम्हारी गोल प्रोफाइल फोटो का कोड */
-img {
-    border-radius: 50%;
-    border: 4px solid #38bdf8;
-    box-shadow: 0 0 20px #38bdf8;
-    margin-bottom: 20px;
-}
-
-/* 3. मुख्य हेडिंग का नया हैकर स्टाइल */
-h1 {
-    color: #38bdf8;
-    font-size: 42px;
-    font-family: 'Courier New', Courier, monospace; 
-    text-transform: uppercase; 
-    letter-spacing: 2px; 
-    margin-bottom: 10px;
-}
-
-p {
-    color: #cbd5e1;
-    font-size: 18px;
-}
-
-/* 4. प्रोजेक्ट शॉप सेक्शन की लाइन */
-.project-section {
-    margin-top: 40px;
-    border-top: 2px dashed #38bdf8;
-    padding-top: 20px;
-}
-
-/* 5. तीनों डिब्बों को एक लाइन में रखने के लिए (Flexbox) */
+/* 🛍️ प्रोजेक्ट्स के डिब्बों का ग्रिड (तीनों डिब्बे आजू-बाजू दिखेंगे) */
 .shop-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 20px;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 30px !important;
+    flex-wrap: wrap !important;
+    margin-top: 30px !important;
 }
 
-/* 6. प्रोडक्ट का एडवांस डिब्बा (Box Layout) */
+/* 📦 हर एक प्रोडक्ट का बॉक्स */
 .product-box {
-    background-color: #1e293b;
-    border: 2px solid #38bdf8;
-    border-radius: 12px;
-    width: 280px;
-    margin: 10px; 
-    padding: 25px;      
-    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4); 
-    transition: transform 0.3s ease; 
+    background-color: #1e293b !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    width: 250px !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #f8fafc !important;
+    display: inline-block;
 }
 
-/* माउस ले जाने पर डिब्बा ऊपर उठने वाला इफ़ेक्ट */
 .product-box:hover {
-    transform: translateY(-10px); 
-    border-color: #ef4444; 
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4) !important;
 }
 
-/* दुकान के प्रोडक्ट्स की फोटो का साइज और फिटिंग का कोड */
+/* 🖼️ प्रोडक्ट की तस्वीरें */
 .product-img {
-    width: 100%;          
-    height: 150px;        
-    object-fit: cover;    
-    border-radius: 8px;   
-    margin-bottom: 15px;  
+    width: 100% !important;
+    height: 150px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
 }
 
-/* प्रोडक्ट के नाम का स्टाइल */
-.product-box h3 {
-    color: #38bdf8;
-    font-size: 24px;
-    margin-bottom: 10px;
+/* 🔘 Buy Now और अन्य बटन्स का डिज़ाइन */
+button {
+    background-color: #ef4444 !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
 }
 
-/* 7. Buy Now बटन का स्टाइल */
-.product-box button {
-    background-color: #ef4444;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
+button:hover {
+    background-color: #dc2626 !important;
+    transform: scale(1.05) !important;
 }
 
-/* बटन का जादुई होवर इफेक्ट (रंग बदलना और चमकना) */
-.product-box button:hover {
-    background-color: #38bdf8;
-    color: black;
-    box-shadow: 0 0 15px #38bdf8;
-    transform: scale(1.1);
-    transition: all 0.2s ease;
-}
-
-/* 8. कांटेक्ट फॉर्म सेक्शन का स्टाइल */
+/* 📞 कांटेक्ट फॉर्म और कूपन सेक्शन */
 .contact-section {
-    margin-top: 50px;
-    border-top: 2px dashed #ef4444; 
-    padding-top: 30px;
-    margin-bottom: 30px;
+    margin-top: 50px !important;
 }
 
-/* फॉर्म का लाल डिब्बा */
 .contact-form {
-    background-color: #1e293b;
-    border: 2px solid #ef4444;
-    border-radius: 12px;
-    width: 320px;
-    margin: 20px auto;
-    padding: 30px;
-    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+    background-color: #1e293b !important;
+    padding: 30px !important;
+    border-radius: 15px !important;
+    display: inline-block !important;
+    border: 1px solid #475569 !important;
 }
 
-/* इनपुट बॉक्स का स्टाइल (जहाँ नाम लिखेंगे) */
 .contact-form input {
-    width: 85%;
-    padding: 12px;
-    border: 2px solid #cbd5e1;
-    border-radius: 6px;
-    background-color: #0f172a;
-    color: white;
-    font-size: 16px;
-    margin-bottom: 20px;
-    outline: none;
+    display: block !important;
+    width: 280px !important;
+    padding: 12px !important;
+    margin: 15px 0 !important;
+    border-radius: 8px !important;
+    border: 1px solid #475569 !important;
+    background-color: #0f172a !important;
+    color: white !important;
+    font-size: 15px !important;
 }
 
-/* बॉक्स पर क्लिक करने पर नीली लाइट चमकेगी */
-.contact-form input:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 10px #38bdf8;
-}
-
-/* फॉर्म के बटन का स्टाइल */
-.contact-form button {
-    background-color: #ef4444;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 16px;
-    width: 100%;
-    transition: all 0.3s ease;
-}
-
-.contact-form button:hover {
-    background-color: #38bdf8;
-    color: black;
-    box-shadow: 0 0 15px #38bdf8;
-    transform: scale(1.03);
-}
-
-/* 9. 📱 सोशल मीडिया सेक्शन का स्टाइल */
+/* 📱 सोशल मीडिया बटन्स */
 .social-section {
-    margin-top: 30px;
-    margin-bottom: 40px;
+    margin-top: 40px !important;
 }
 
 .social-btn {
-    display: inline-block;
-    padding: 10px 25px;
-    margin: 10px;
-    border-radius: 30px; 
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-    transition: all 0.3s ease;
+    display: inline-block !important;
+    padding: 12px 30px !important;
+    margin: 10px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    color: white !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
 }
 
-.instagram {
-    background-color: #e1306c;
-    color: white;
-    box-shadow: 0 4px 15px rgba(225, 48, 108, 0.4);
-}
-.instagram:hover {
-    background-color: #c13584;
-    transform: scale(1.1);
-    box-shadow: 0 0 20px #e1306c;
-}
+.instagram { background-color: #e1306c !important; }
+.github { background-color: #24292e !important; }
 
-.github {
-    background-color: #333;
-    color: white;
-    border: 1px solid #38bdf8;
-    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
-}
-.github:hover {
-    background-color: #444;
-    transform: scale(1.1);
-    box-shadow: 0 0 20px #38bdf8;
-}
-
-/* 10. 📄 पेज के सबसे नीचे की काली पट्टी (Footer) का स्टाइल */
+/* 📋 फुटर */
 footer {
-    margin-top: 60px;
-    background-color: #1e293b;
-    padding: 20px;
-    border-top: 2px solid #38bdf8;
-    font-family: 'Courier New', Courier, monospace;
+    margin-top: 60px !important;
+    color: #64748b !important;
+    font-size: 14px !important;
 }
 
-footer p {
-    color: #38bdf8 !important;
-    font-size: 14px !important;
-    margin: 0;
-}
-/* जब लाइट मोड चालू होगा तब पूरे पेज का कलर ऐसा बदलेगा */
+/* ----------------------------------------------- */
+/* 🌓 जब लाइट मोड चालू होगा तब पूरे पेज का कलर ऐसा बदलेगा */
 .light-theme {
     background-image: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
     color: #0f172a !important;
+    background-color: #f1f5f9 !important;
 }
 
 /* लाइट मोड में प्रोडक्ट्स के डिब्बों का कलर */
@@ -227,28 +135,20 @@ footer p {
     color: #0f172a !important;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
 }
-/* 📱 यह कोड सिर्फ मोबाइल की स्क्रीन (स्मार्टफोन) पर काम करेगा */
+
+.light-theme input {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* 📱 मोबाइल रिस्पॉन्सिव */
 @media (max-width: 768px) {
-    body {
-        padding: 20px !important; /* मोबाइल पर किनारों से कम जगह छूटेगी */
-    }
-
-    h1 {
-        font-size: 28px !important; /* मोबाइल पर हेडिंग थोड़ी छोटी हो जाएगी */
-    }
-
-    /* तीनों डिब्बे आजू-बाजू के बजाय एक के नीचे एक आ जाएंगे */
     .shop-container {
         flex-direction: column !important;
         align-items: center !important;
     }
-
     .product-box {
-        width: 90% !important; /* डिब्बा मोबाइल स्क्रीन के हिसाब से चौड़ा हो जाएगा */
-        max-width: 300px;
-    }
-
-    .contact-form {
-        width: 90% !important; /* फॉर्म भी मोबाइल पर एकदम फिट दिखेगा */
+        width: 90% !important;
     }
 }

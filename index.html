@@ -15,12 +15,12 @@
         Light Mode ☀️
     </button>
 
-    <!-- 🛒 शॉपिंग कार्ट काउंटर -->
+    <!-- 🛒 शॉपिंग CART काउंटर -->
     <div id="cart-counter" style="margin-top: 15px; font-size: 20px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
        Shopping Cart: <span id="cart-count">0</span> items
     </div>
 
-    <!-- 💸 कुल बिल काउंटर (सामान की असली कीमत) -->
+    <!-- 💸 कुल बिल काउंटर -->
     <div id="sub-total" style="margin-top: 5px; font-size: 18px; font-weight: bold; color: #38bdf8; font-family: 'Courier New', Courier, monospace;">
         Items Price: ₹0
     </div>
@@ -30,7 +30,7 @@
         GST (18%): ₹0
     </div>
 
-    <!-- 🔴 सब जोड़कर फाइनल पक्का बिल -->
+    <!-- 🔴 फाइनल पक्का बिल -->
     <div id="total-bill" style="margin-top: 5px; font-size: 24px; font-weight: bold; color: #ef4444; font-family: 'Courier New', Courier, monospace; margin-bottom: 25px;">
         Total Payable: ₹0
     </div>
@@ -39,7 +39,7 @@
     <div id="shipping-msg" style="margin-top: 10px; font-size: 18px; font-weight: bold; color: #22c55e; font-family: 'Arial', sans-serif; height: 25px; margin-bottom: 20px;"></div>
 
     <!-- तुम्हारी गोल फ़ोटो -->
-    <img src="pic.jpeg" alt="Khateeb Ki Photo" width="200">
+    <img src="pic.jpeg" alt="Khateeb Ki Photo" width="200" style="border-radius: 50%;">
 
     <h2 id="greeting-msg" style="color: #38bdf8; font-family: 'Courier New', Courier, monospace; margin-top: 15px; font-size: 24px;"></h2>
 
@@ -79,6 +79,7 @@
     </div>
 
     <!-- 🔄 कार्ट खाली करने का बटन -->
+    <br>
     <button onclick="resetCart()" style="margin-top: 30px; padding: 8px 15px; font-weight: bold; background-color: #64748b; color: white; border: none; border-radius: 20px; cursor: pointer;">
         Clear Cart 🔄
     </button>
@@ -90,7 +91,6 @@
         
         <div class="contact-form">
             <input type="text" id="userName" placeholder="Enter Your Name">
-            <!-- नया कूपन बॉक्स -->
             <input type="text" id="couponCode" placeholder="Enter Coupon (e.g. KHATEEB10)">
             <button onclick="submitForm()">Apply / Send Message</button>
         </div>

@@ -1,32 +1,22 @@
-// शुरुआत में काउंटर्स और लैपटॉप का स्टॉक सेट करें
-let totalItems = 0; // कार्ट में कुल सामान की संख्या
-let itemsTotal = 0; // बिना टैक्स के कुल दाम
-let gstTax = 0;     // टैक्स का रुपया
-let totalBill = 0;   // फाइनल पक्का बिल
-let laptopStock = 5; // लैपटॉप का स्टॉक
+let totalItems = 0; 
+let itemsTotal = 0; 
+let gstTax = 0;     
+let totalBill = 0;   
+let laptopStock = 5; 
 
-// 1. जब कोई प्रोडक्ट के 'Buy Now' बटन पर क्लिक करेगा
 function orderNow(price) {
-    // अगर लैपटॉप आउट ऑफ स्टॉक है
     if (price === 50000 && laptopStock <= 0) {
         alert("Sorry! Coding Laptop is OUT OF STOCK now! ❌");
         return;
     }
 
-    // 1. कार्ट में आइटम की संख्या 1 बढ़ाएं
     totalItems = totalItems + 1;
     document.getElementById("cart-count").innerText = totalItems;
 
-    // 2. पुराने दाम में नए सामान का असली दाम जोड़ो
     itemsTotal = itemsTotal + price;
-    
-    // 3. कुल दाम का 18% GST टैक्स निकालो
     gstTax = (itemsTotal * 18) / 100;
-    
-    // 4. असली दाम + टैक्स को जोड़कर फाइनल बिल बनाओ
     totalBill = itemsTotal + gstTax;
     
-    // लैपटॉप स्टॉक मैनेजमेंट
     if (price === 50000) {
         laptopStock = laptopStock - 1;
         let btn = document.getElementById("laptop-btn");
@@ -38,12 +28,10 @@ function orderNow(price) {
         }
     }
 
-    // स्क्रीन पर सभी काउंटर्स को लाइव अपडेट करें
     document.getElementById("sub-total").innerText = "Items Price: ₹" + itemsTotal;
     document.getElementById("gst-tax").innerText = "GST (18%): ₹" + gstTax;
     document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
     
-    // फ्री शिपिंग का नियम
     if (totalBill >= 50000) {
         document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
     } else {
@@ -51,16 +39,15 @@ function orderNow(price) {
     }
 }
 
-// 2. कांटेक्ट फॉर्म और कूपन चेक करने का कोड
 function submitForm() {
     let name = document.getElementById("userName").value;
     let coupon = document.getElementById("couponCode").value;
     
     if (coupon === "KHATEEB10") {
         if (totalBill > 1000) {
-            // कूपन लगाने पर फाइनल बिल में से ₹1,000 कम करें
             totalBill = totalBill - 1000; 
             document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
+            launchConfetti(); 
             alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
         } else {
             alert("Please add some items to your cart first! 🛍️");
@@ -75,7 +62,6 @@ function submitForm() {
     }
 }
 
-// 3. कार्ट खाली करने (Reset) का कोड
 function resetCart() {
     totalItems = 0;
     itemsTotal = 0;
@@ -91,12 +77,11 @@ function resetCart() {
     
     let btn = document.getElementById("laptop-btn");
     btn.innerText = "Buy Now";
-    btn.style.backgroundColor = ""; // डिफॉल्ट कलर पर आ जाएगा
+    btn.style.backgroundColor = ""; 
     
     alert("Your cart has been cleared! All calculations reset. 🛍️");
 }
 
-// 4. डार्क/लाइट मोड बदलने का कोड
 function toggleMode() {
     document.body.classList.toggle("light-theme");
     let btn = document.getElementById("modeBtn");
@@ -107,7 +92,6 @@ function toggleMode() {
     }
 }
 
-// 5. ऑटोमैटिक समय स्वागत संदेश
 function showGreeting() {
     let hour = new Date().getHours();
     let greeting = "";
@@ -119,3 +103,32 @@ function showGreeting() {
 }
 
 window.onload = showGreeting;
+
+function launchConfetti() {
+    const container = document.getElementById("confetti-container");
+    container.innerHTML = ""; 
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        const colors = ["#38bdf8", "#ef4444", "#22c55e", "#eab308", "#a855f7", "#f43f5e"];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        confetti.style.position = "absolute";
+        confetti.style.width = Math.random() * 8 + 6 + "px";
+        confetti.style.height = Math.random() * 15 + 10 + "px";
+        confetti.style.backgroundColor = randomColor;
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.borderRadius = "3px";
+        
+        const duration = Math.random() * 3 + 2; 
+        confetti.style.transition = `transform ${duration}s linear, top ${duration}s linear, opacity ${duration}s linear`;
+        
+        container.appendChild(confetti);
+        
+        setTimeout(() => {
+            confetti.style.top = "100vh";
+            confetti.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 100 - 50}px)`;
+            confetti.style.opacity = "0";
+        }, 100);
+    }
+}

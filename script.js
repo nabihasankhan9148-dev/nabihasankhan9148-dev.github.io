@@ -17,7 +17,7 @@ function saveData() {
 function loadData() {
     showGreeting(); // तेरा पुराना ग्रीटिंग फंक्शन
 
-    // अगर तिजोरी में पहले से डेटा मौजूद है, तो उसे वेरिएबल्स में डालो
+    // अगर तिजोरी में पहले से कार्ट का डेटा मौजूद है
     if (localStorage.getItem('totalItems') !== null) {
         totalItems = parseInt(localStorage.getItem('totalItems'));
         itemsTotal = parseFloat(localStorage.getItem('itemsTotal'));
@@ -40,10 +40,19 @@ function loadData() {
             btn.style.backgroundColor = "#64748b";
         }
 
-        // फ्री शिपिंग का मैसेज वापस सेट करो
+        // फ्री shipping का मैसेज वापस सेट करो
         if (totalBill >= 50000) {
             document.getElementById("shipping-msg").innerText = "🎉 Congratulations! You got FREE SHIPPING! 🚚";
         }
+    }
+
+    // 🌟 थीम चेक करने का लॉजिक (यहाँ जोड़ दिया है)
+    if (localStorage.getItem("selectedTheme") === "light") {
+        document.body.classList.add("light-theme");
+        document.getElementById("modeBtn").innerText = "Dark Mode 🌙";
+    } else {
+        document.body.classList.remove("light-theme");
+        document.getElementById("modeBtn").innerText = "Light Mode ☀️";
     }
 }
 
@@ -81,7 +90,7 @@ function orderNow(price) {
         document.getElementById("shipping-msg").innerText = ""; 
     }
 
-    saveData(); // <--- आइटम जोड़ते ही डेटा सेव कर लिया
+    saveData(); 
 }
 
 function submitForm() {
@@ -94,7 +103,7 @@ function submitForm() {
             document.getElementById("total-bill").innerText = "Total Payable: ₹" + totalBill;
             launchConfetti(); 
             alert("🎉 Jackpot! KHATEEB10 Coupon Applied. You got ₹1,000 Discount! 💸");
-            saveData(); // <--- कूपन डिस्काउंट के बाद भी डेटा सेव कर लिया
+            saveData(); 
         } else {
             alert("Please add some items to your cart first! 🛍️");
         }
@@ -125,18 +134,22 @@ function resetCart() {
     btn.innerText = "Buy Now";
     btn.style.backgroundColor = ""; 
     
-    localStorage.clear(); // <--- 🗑️ कार्ट रीसेट होते ही तिजोरी भी साफ!
+    localStorage.clear(); // 🗑️ कार्ट रीसेट होते ही तिजोरी पूरी साफ!
     
     alert("Your cart has been cleared! All calculations reset. 🛍️");
 }
 
+// 🌟 थीम बदलने और उसे तिजोरी में सेव करने का नया फंक्शन
 function toggleMode() {
     document.body.classList.toggle("light-theme");
     let btn = document.getElementById("modeBtn");
+    
     if (document.body.classList.contains("light-theme")) {
         btn.innerText = "Dark Mode 🌙";
+        localStorage.setItem("selectedTheme", "light"); // तिजोरी में लाइट सेव किया
     } else {
         btn.innerText = "Light Mode ☀️";
+        localStorage.setItem("selectedTheme", "dark");  // तिजोरी में डार्क सेव किया
     }
 }
 
@@ -150,7 +163,6 @@ function showGreeting() {
     document.getElementById("greeting-msg").innerText = greeting;
 }
 
-// 🔄 window.onload पर अब हम loadData को कॉल करेंगे जो ग्रीटिंग भी दिखाएगा और डेटा भी लाएगा
 window.onload = loadData;
 
 function launchConfetti() {
